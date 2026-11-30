@@ -30,6 +30,16 @@ export const isProxyableUrl = rawUrl => {
   }
 };
 
+// http(s)-only check for URLs rendered as links. Blocks javascript:, data:, etc.
+export const isSafeLinkUrl = rawUrl => {
+  try {
+    const { protocol } = new URL(rawUrl);
+    return protocol === 'https:' || protocol === 'http:';
+  } catch (err) {
+    return false;
+  }
+};
+
 // statuspage.io hosts (e.g. githubstatus.com) 301-redirect a bare apex domain
 // to the bare www root, dropping the request path and landing on a page with
 // no CORS headers. Prepend 'www.' when the configured host has no subdomain

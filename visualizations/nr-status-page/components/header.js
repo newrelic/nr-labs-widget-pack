@@ -1,5 +1,6 @@
 import React from 'react';
 import { navigation, Toast } from 'nr1';
+import { isProxyableUrl } from '../utils/proxy';
 
 const Header = ({
   title,
@@ -17,6 +18,19 @@ const Header = ({
     'okta',
     'oci'
   ];
+
+  // Only https URLs may be opened; blocks javascript:/data: scheme injection.
+  const openExternal = url => {
+    if (isProxyableUrl(url)) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      Toast.showToast({
+        title: 'Invalid link',
+        description: 'Status page link must use https://',
+        type: Toast.TYPE.CRITICAL
+      });
+    }
+  };
 
   const handleHeaderClick = () => {
     if (provider === 'nrql') {
@@ -41,7 +55,9 @@ const Header = ({
     if (provider === 'workload') {
       window
         .open(
-          `https://one.newrelic.com/redirect/entity/${statusInput}`,
+          `https://one.newrelic.com/redirect/entity/${encodeURIComponent(
+            statusInput
+          )}`,
           '_blank'
         )
         .focus();
@@ -49,7 +65,7 @@ const Header = ({
 
     if (provider === 'statusPal') {
       if (statusPalPageLink) {
-        window.open(statusPalPageLink, '_blank').focus();
+        openExternal(statusPalPageLink);
       } else {
         Toast.showToast({
           title: 'No Status Pal link configured',
@@ -82,7 +98,7 @@ const Header = ({
     }
 
     if (commonProviders.includes(provider)) {
-      window.open(statusInput, '_blank').focus();
+      openExternal(statusInput);
     }
   };
 
