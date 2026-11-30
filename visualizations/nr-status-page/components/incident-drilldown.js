@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Icon, Modal, Button } from 'nr1';
 import dayjs from 'dayjs';
+import { isSafeLinkUrl } from '../utils/proxy';
 
 function setTimelineSymbol(incidentImpact) {
   switch ((incidentImpact || '').toLowerCase()) {
@@ -92,7 +93,7 @@ const IncidentDrilldown = ({ open, close, index, drilldownData }) => {
               : incident_update.description}
           </span>
         );
-        if (incident_update.link_url) {
+        if (isSafeLinkUrl(incident_update.link_url)) {
           body = (
             <a href={incident_update.link_url} target="_blank" rel="noreferrer">
               {incident_update.body}

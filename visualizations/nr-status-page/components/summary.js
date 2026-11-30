@@ -1,10 +1,11 @@
 import React from 'react';
 import { Icon, Link } from 'nr1';
+import { isSafeLinkUrl } from '../utils/proxy';
 
 const Summary = ({ openDrilldown, summaryData }) => {
   return (
     <div className="current-status">
-      {summaryData.link ? (
+      {isSafeLinkUrl(summaryData.link) ? (
         <h5 className="current-status-heading">
           <Link to={summaryData.link}>See status page</Link>
         </h5>

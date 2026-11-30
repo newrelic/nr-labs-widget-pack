@@ -114,8 +114,23 @@ const StatusPage = ({
       }
     }
 
+    if (
+      provider === 'statusPal' &&
+      statusPalPageLink &&
+      !isProxyableUrl(statusPalPageLink)
+    ) {
+      errors.push('Status Pal page link must use https://');
+    }
+
     setInputErrors(errors);
-  }, [provider, statusInput, serviceTitle, accountId, corsProxy]);
+  }, [
+    provider,
+    statusInput,
+    serviceTitle,
+    accountId,
+    corsProxy,
+    statusPalPageLink
+  ]);
 
   const getData = async () => {
     const results = await fetchData(
