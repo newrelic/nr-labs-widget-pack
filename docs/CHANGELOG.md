@@ -1,3 +1,10 @@
+## [1.62.1](https://github.com/newrelic/nr-labs-widget-pack/compare/v1.62.0...v1.62.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **nr-status-page:** validate URL schemes before opening or rendering links ([5e6e8ba](https://github.com/newrelic/nr-labs-widget-pack/commit/5e6e8ba5c07a881e8bd1f9f1e275ba0ede42331e))
+
 # [1.62.0](https://github.com/newrelic/nr-labs-widget-pack/compare/v1.61.2...v1.62.0) (2026-11-19)
 
 
