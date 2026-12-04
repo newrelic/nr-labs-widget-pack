@@ -1,7 +1,7 @@
 {
     "schemaType": "VISUALIZATION",
-    "id": "nr-flow-chart",
-    "displayName": "Flow Chart",
+    "id": "nr-sankey-chart",
+    "displayName": "Sankey Chart",
     "description": "Renders a FACET source, target NRQL query as a Sankey flow chart",
     "configuration": [
         {
