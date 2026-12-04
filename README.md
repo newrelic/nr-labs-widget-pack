@@ -299,7 +299,7 @@ Click on the short description in each section to view chart details.
   ---
 </details>
 
-### Flow Chart
+### Sankey Chart
 <details>
 
   <summary>Render the flow of values from source to target attributes as a Sankey diagram.</summary>
@@ -307,7 +307,7 @@ Click on the short description in each section to view chart details.
   <img src="screenshots/flow_chart_01.png" height="450" alt="Flow chart screenshot" />
 
    #### Overview
-   Use the Flow Chart to visualize how values move between entities or stages in a process, such as the next page visited after a landing page, or traffic between services.
+   Use the Sankey Chart to visualize how values move between entities or stages in a process, such as the next page visited after a landing page, or traffic between services.
 
    Each query result row becomes one link. The first `FACET` attribute is the source, the second is the target, and the single aggregate function sets the link value. Names are shared across both columns, so a value that is both a target and a source creates a multi-level flow (A → B → C).
 

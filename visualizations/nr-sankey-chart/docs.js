@@ -17,7 +17,7 @@ export default function Docs() {
         <CardHeader title="Overview" />
         <CardBody style={{ marginLeft: '35px' }}>
           <BlockText spacingType={[BlockText.SPACING_TYPE.MEDIUM]}>
-            Flow Chart displays NRQL-queried data in a sankey flow diagram. It
+            Sankey Chart displays NRQL-queried data in a sankey flow diagram. It
             is typically used to visualize the flow of data between different
             entities or stages in a process.
           </BlockText>

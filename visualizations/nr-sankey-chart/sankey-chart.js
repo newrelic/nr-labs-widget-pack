@@ -216,7 +216,7 @@ const toErrorList = error => {
   return [(error && error.message) || String(error)];
 };
 
-const FlowChart = ({
+const SankeyChart = ({
   width,
   height,
   showDocs,
@@ -474,7 +474,7 @@ const FlowChart = ({
   );
 };
 
-FlowChart.propTypes = {
+SankeyChart.propTypes = {
   width: PropTypes.number,
   height: PropTypes.number,
   showDocs: PropTypes.bool,
@@ -487,4 +487,4 @@ FlowChart.propTypes = {
   sortOrder: PropTypes.string
 };
 
-export default FlowChart;
+export default SankeyChart;
