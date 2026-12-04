@@ -1,3 +1,10 @@
+## [1.62.2](https://github.com/newrelic/nr-labs-widget-pack/compare/v1.62.1...v1.62.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* rename flow chart to sankey chart ([1fa9bee](https://github.com/newrelic/nr-labs-widget-pack/commit/1fa9bee16149c16cc7334ea3c184b39ae242da63))
+
 ## [1.62.1](https://github.com/newrelic/nr-labs-widget-pack/compare/v1.62.0...v1.62.1) (2026-11-30)
 
 
